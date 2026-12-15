@@ -11,3 +11,20 @@ generator client {
 datasource db {
   provider = "mysql"
 }
+
+enum Pizzafeltet{
+  kolbász
+  gomba
+  szalámi
+  sonka
+}
+
+model Pizza{
+  id Int @id @default(autoincrement())
+  name String 
+  ar Int
+  vegan Boolean @default(true)
+  feltet Pizzafeltet
+  meret Int
+  ertekeles Float
+}
